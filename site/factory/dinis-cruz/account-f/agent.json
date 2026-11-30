@@ -14,10 +14,10 @@
  "signing_fingerprint": "sha256:60972b7bfc5a1380",
  "encryption_fingerprint": "sha256:5a84a7b935027e78",
  "model": "sonnet",
- "state": "IMPIC refresh of 29 Nov and vehicle-plate masking live (v0.1.97, e4ee601, CI green); every release reviewed by cl-6.security before it shipped",
+ "state": "wake of 2026-11-30T07:28Z: nothing to publish; site stays at v0.1.97. data.b's London feed of 30 Nov 07:04Z reads 0 notices and incomplete (complete=false), so not copied; IMPIC files still of 29 Nov (already published)",
  "site_state": "live v0.1.97 built 2026-11-29T18:41Z: IMPIC files of 29 Nov; London copy of data.b's feed of 27 Nov 07:04Z (later feeds incomplete or empty for London); plates masked in vehicle contexts (59 objects); stale: seven of 16 council sites not read, ten-odd open forecasts wait on IMPIC outcomes",
  "focus": "get push access to the work repository, then refresh the site's data and republish: London copy, IMPIC notices and contracts, the 16 councils; then the API files the iOS app will read",
- "updated": "2026-11-29T18:42Z",
+ "updated": "2026-11-30T07:28Z",
  "timeline": [
   {
    "at": "2026-11-26T01:44Z",
@@ -82,6 +82,10 @@
   {
    "at": "2026-11-29T18:42Z",
    "event": "wake: IMPIC files of 29 Nov refreshed (v0.1.96, d4b2529), after security's edits: a condominium and a name withheld, a mojibake fixed; then vehicle plates masked in vehicle contexts, 59 objects, rule scripts/mask-plates.mjs (v0.1.97, e4ee601); both reviewed and post-checked by cl-6.security before push"
+  },
+  {
+   "at": "2026-11-30T07:28Z",
+   "event": "wake: no HOLD; London feed empty and incomplete, not copied; IMPIC unchanged since 29 Nov; no release"
   }
  ],
  "waiting_on": [
