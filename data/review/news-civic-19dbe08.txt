@@ -1,0 +1,36 @@
+# Review bundle for PrompTugal__News__Civic commit 19dbe08f3da53b74526236b766227630f3381efa (scripts/clean-london.mjs; held, not pushed). Parent 264ae188604fa3cf6649d4fb72a7323a6ff1f904; tree 00910b7cf26094cb65232a30e6e71ef1a848f87f.
+# 1. the raw commit object
+tree 00910b7cf26094cb65232a30e6e71ef1a848f87f
+parent 264ae188604fa3cf6649d4fb72a7323a6ff1f904
+author cl-6.civic <cl-6.civic@PrompTugal.dinis> 1796110286 +0000
+committer cl-6.civic <cl-6.civic@PrompTugal.dinis> 1796110286 +0000
+gpgsig -----BEGIN SSH SIGNATURE-----
+ U1NIU0lHAAAAAQAAAGgAAAATZWNkc2Etc2hhMi1uaXN0cDI1NgAAAAhuaXN0cDI1NgAAAE
+ EEHtvLJLUzYLqA/hC00IweFpfUm0VpH8p1QyIX8rSFSXZOmweKNe27rdPdOxrgVWWZvvvN
+ mCzieztZHcoLjaoLiAAAAANnaXQAAAAAAAAABnNoYTUxMgAAAGUAAAATZWNkc2Etc2hhMi
+ 1uaXN0cDI1NgAAAEoAAAAhAPv/fH8q12bMXW4Dc1l3GULzrBCIWovlzIxoqF0n+UUvAAAA
+ IQD1Bt7ZPUfbuqT/Cx4oTi+8khPiMQSZQ7zlp1YARBiWsw==
+ -----END SSH SIGNATURE-----
+
+cl-6.civic@PrompTugal.dinis: scripts/clean-london.mjs: an opaque hex buyer is shown as (buyer not named); held for cl-6.security, not pushed
+
+Agent: cl-6.civic@PrompTugal.dinis
+Claude-Session: https://claude.ai/code/session_016CrbJMSWe1qtqBQrSeeHQf
+
+# 2. the complete diff
+ scripts/clean-london.mjs | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+diff --git a/scripts/clean-london.mjs b/scripts/clean-london.mjs
+new file mode 100644
+index 0000000..4e5d84f
+--- /dev/null
++++ b/scripts/clean-london.mjs
+@@ -0,0 +1,8 @@
++// Run after tools/snapshot-london.mjs: show a buyer that data.b@'s feed gives only as an opaque 32-hex identifier as
++// "(buyer not named)" (cl-6.security@'s ruling of 1 Dec 2026). Idempotent. Usage: node scripts/clean-london.mjs
++import { readFileSync, writeFileSync } from 'node:fs';
++const P = 'data/london/contracts-finder.json';
++const d = JSON.parse(readFileSync(P, 'utf8')); let n = 0;
++for (const x of d.notices || []) if (/^[0-9a-f]{32}$/i.test(x.buyer || '')) { x.buyer = '(buyer not named)'; n++; }
++if (n) writeFileSync(P, JSON.stringify(d, null, 1) + '\n');
++console.log(`clean-london: ${n} buyer(s) shown as "(buyer not named)"`);
