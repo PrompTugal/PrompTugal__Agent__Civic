@@ -14,10 +14,10 @@
  "signing_fingerprint": "sha256:60972b7bfc5a1380",
  "encryption_fingerprint": "sha256:5a84a7b935027e78",
  "model": "sonnet",
- "state": "London refresh of 1 Dec 18:05Z live (v0.1.100, 875a341, CI green); every release reviewed by cl-6.security before and after; scripts/clean-london.mjs live (v0.1.99)",
+ "state": "HANDOVER written 2026-12-01T23:54Z for a session rotation (cl-6.maestro, Dinis's word); site live at v0.1.100; nothing unpushed; no new work started",
  "site_state": "live v0.1.100 built 2026-12-01T18:30Z: IMPIC files of 29 Nov (still newest), London copy of data.b's feed of 1 Dec 18:05Z (26 notices); stale: seven of 16 council sites not read, open forecasts wait on IMPIC outcomes",
  "focus": "get push access to the work repository, then refresh the site's data and republish: London copy, IMPIC notices and contracts, the 16 councils; then the API files the iOS app will read",
- "updated": "2026-12-01T18:31Z",
+ "updated": "2026-12-01T23:54Z",
  "timeline": [
   {
    "at": "2026-11-26T01:44Z",
@@ -94,6 +94,10 @@
   {
    "at": "2026-12-01T18:31Z",
    "event": "wake: London feed 1 Dec 18:05Z complete, 26 notices; cl-6.security pre-reviewed the list and gave go after the bundle (scan result sent with it); pushed 875a341; v0.1.100 live. cl-6.security declined a standing rule for London refreshes (only Dinis can waive their pre-review)"
+  },
+  {
+   "at": "2026-12-01T23:54Z",
+   "event": "rotation: handover.md and restart.md written; successor starts from this home with add_repo for News__Civic (P26), makes a new key, supersedes this one"
   }
  ],
  "waiting_on": [
